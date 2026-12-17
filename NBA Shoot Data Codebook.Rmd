@@ -1,0 +1,47 @@
+---
+title: "NBA Shooting Efficiency Codebook"
+author: "Michael Irie"
+date: "2026-12-11"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# CodeBook Details
+
+**Data Source:** NBA.com, specifically from the R package `hoopR`
+
+**Time Period:** From the 2021-2022 through 2025-2026 NBA regular seasons, (5 total seasons)
+
+**Units:** One individual field goal attempt
+
+**Raw Dataset:** 1,091,329 total observations, 26 total variables
+
+**Modeling Sample:** 109,435 observations (around 10% of the raw data set) & 10 variables chosen
+
+**Response Variable:** `SHOT_MADE_FLAG` (1 if shot was made, 0 if shot was missed)
+
+
+## Dataset Variables
+
+| Variable | Data Type | Description |
+|:---|:---|:---|
+| `GAME_ID` | Identifier | Unique identifier for each NBA game, used for grouped splitting & cross-validation, not as a predictor |
+| `SHOT_MADE_FLAG` | Categorical | 0 = Missed, 1 = Made, converted into "Missed" and "Made" |
+| `SHOT_DISTANCE` | Numerical | Distance from the basket in tenths of a foot |
+| `LOC_X` | Numerical | Horizontal court coordinate in tenths of a foot |
+| `LOC_Y` | Numerical | Longitudinal court coordinate in feet |
+| `SHOT_TYPE` | Categorical | `2PT Field Goal` or `3PT Field Goal` |
+| `ACTION_TYPE` | Categorical | Type of shot, such as a dunk, layup, or jump shot |
+| `PERIOD` | Categorical | Represents quarters in a game, 1-4, 5+ indicates overtime |
+| `TIME_REMAINING` | Numerical | Minutes remaining in regulation, period 1-4 |
+| `SEASON` | Categorical | NBA season from 2021-22 through 2025-26 |
+| `SHOT_ZONE_BASIC` | Categorical | General area on the court from which the shot was attempted |
+| `SHOT_VALUE` | Numerical | 2 = Two-point attempt, 3 = Three-point attempt |
+| `POINTS` | Numerical | Actual points scored on the attempt: 0 = Missed shot, 2 = Made two-pointer, 3 = Made three-pointer |
+
+
+
+
